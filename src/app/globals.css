@@ -1,26 +1,92 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Palette */
+  --background: #ffffff; /* White */
+  --foreground: #111111; /* Very dark gray for body text */
+  --primary: #0a2540; /* Navy */
+  --accent: #f59e0b; /* Muted orange */
+  /* UI tokens */
+  --surface: #ffffff; /* cards, header */
+  --muted: #f7f7f7; /* subtle blocks */
+  --border: #e5e7eb; /* neutral border */
+  --button-bg: var(--primary);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --color-primary: var(--primary);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-inter);
   --font-mono: var(--font-geist-mono);
 }
 
+/* Prefer a light, readable default; dark can be added later with a toggle */
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #0b1220; /* deep navy, softer than pure black */
+    --foreground: #e6e6e6;
+    /* Keep brand colors stable in dark mode */
+    --primary: #0a2540;
+    --accent: #f59e0b;
+    /* Dark surfaces */
+    --surface: #0f1a2a; /* slightly lighter than background */
+    --muted: #0b1220;
+    --border: rgba(255, 255, 255, 0.12);
+    /* More contrasty button bg in dark */
+    --button-bg: #2563eb; /* blue CTA for dark */
   }
 }
+
+/* Manual theme override: wins over media query */
+/* Theme override via data-theme intentionally removed to follow system preference only */
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
+    Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  line-height: 1.6; /* 1.5–1.7 range */
+}
+
+/* Smooth in-page anchor scrolling (opt-in via data attribute per Next.js guidance) */
+html[data-scroll-behavior="smooth"]:focus-within {
+  scroll-behavior: smooth;
+}
+
+/* Maintain ideal reading line length in long text blocks */
+p,
+li {
+  max-width: 65ch;
+}
+
+/* Global link styles for accessibility */
+a:not(.no-underline) {
+  color: #2563eb; /* familiar link blue */
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+a:not(.no-underline):hover {
+  color: #1d4ed8;
+}
+a:not(.no-underline):focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Subtle grid background */
+.bg-grid {
+  background-image: linear-gradient(
+      to right,
+      color-mix(in oklab, currentColor 8%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in oklab, currentColor 8%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 28px 28px;
+  background-position: center;
 }
